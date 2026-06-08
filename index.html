@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader Services — redesign homepage (BrightBox draft)</title>
+<!--
+  BrightBox redesign-draft voor Leader Services. Fase: ATTRACT -> CONVERT.
+  Brand-assets: echte foto's van leaderservices.be (hun eigen CDN).
+  Merkkleuren: [TE BEVESTIGEN tegenover het echte logo leaderServices-logo_v3].
+  Palet hier = trust/technical navy + amber-accent voor urgentie/CTA.
+  Niets verzonden, draft.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2A4A;        /* brand (te bevestigen) */
+    --navy-700:#11365E;
+    --amber:#F39200;       /* accent / CTA (te bevestigen) */
+    --amber-600:#d97f00;
+    --ink:#15233A;
+    --muted:#5a6b80;
+    --line:#e6eaf0;
+    --bg:#ffffff;
+    --soft:#f5f7fa;
+    --ok:#1f9d55;
+    --radius:10px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:clip}
+  h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:700;padding:14px 22px;border-radius:8px;font-size:15px;transition:.15s;cursor:pointer;border:0}
+  .btn-amber{background:var(--amber);color:#fff}
+  .btn-amber:hover{background:var(--amber-600)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-700)}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+  .eyebrow{font-family:'Archivo';font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--amber)}
+
+  /* top bar */
+  .topbar{background:var(--navy);color:#cfe0f2;font-size:13.5px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+  .topbar a{color:#fff;font-weight:600}
+  .topbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 0 3px rgba(31,157,85,.25)}
+
+  /* header */
+  header.main{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+  header.main .wrap{display:flex;align-items:center;gap:28px;height:74px}
+  .logo{height:38px;width:auto}
+  nav.primary{display:flex;gap:26px;margin-left:8px;font-weight:600;font-size:15px}
+  nav.primary a:hover{color:var(--amber)}
+  .header-cta{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .phone{font-family:'Archivo';font-weight:800;font-size:19px;color:var(--navy);white-space:nowrap}
+  .phone small{display:block;font-family:'Inter';font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em}
+
+  /* hero */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 24px}
+  .hero h1{font-size:clamp(34px,5vw,56px);font-weight:900;color:#fff;max-width:14ch}
+  .hero p.lead{font-size:18px;color:#d6e2f0;max-width:46ch;margin:0 0 26px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-trust{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+  .hero-trust .t{display:flex;align-items:center;gap:9px;font-size:14px;color:#e7eefb;font-weight:500}
+  .hero-trust svg{flex:none}
+  .hero-photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);aspect-ratio:4/3}
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .hero-badge{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--navy);border-radius:10px;padding:12px 16px;font-family:'Archivo';font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .hero-badge b{font-size:24px;color:var(--amber);line-height:1}
+  .hero-bg{position:absolute;inset:0;z-index:0;opacity:.14;background:radial-gradient(circle at 80% 20%,#3f7cc4,transparent 55%)}
+
+  /* trust bar */
+  .trustbar{background:var(--soft);border-bottom:1px solid var(--line)}
+  .trustbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 24px}
+  .trustbar .item{display:flex;align-items:center;gap:12px}
+  .trustbar .num{font-family:'Archivo';font-weight:800;font-size:26px;color:var(--navy);line-height:1}
+  .trustbar .lbl{font-size:13px;color:var(--muted)}
+  .trustbar svg{flex:none;color:var(--amber)}
+
+  section{padding:64px 0}
+  .sec-head{max-width:620px;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+  .sec-head p{color:var(--muted);font-size:16px;margin:0}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .svc{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:.18s;display:flex;flex-direction:column}
+  .svc:hover{box-shadow:0 16px 34px rgba(11,42,74,.12);transform:translateY(-3px)}
+  .svc .ph{aspect-ratio:3/2;overflow:hidden;background:var(--soft)}
+  .svc .ph img{width:100%;height:100%;object-fit:cover}
+  .svc .body{padding:18px 18px 22px}
+  .svc h3{font-size:19px;font-weight:700;margin:0 0 6px}
+  .svc p{font-size:14px;color:var(--muted);margin:0 0 14px;min-height:62px}
+  .svc a.more{font-weight:700;color:var(--amber);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+
+  /* emergency strip */
+  .emergency{background:linear-gradient(100deg,var(--navy),var(--navy-700));color:#fff;border-radius:16px;padding:38px 40px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
+  .emergency h2{color:#fff;font-size:28px;margin:0 0 8px}
+  .emergency p{color:#cfe0f2;margin:0;max-width:54ch}
+  .emergency .act{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* audience split */
+  .aud{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .aud .card{position:relative;border-radius:14px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;color:#fff}
+  .aud .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .aud .card .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,42,74,.92) 8%,rgba(11,42,74,.25));z-index:1}
+  .aud .card .c{position:relative;z-index:2;padding:30px}
+  .aud .card h3{font-size:24px;color:#fff;margin:0 0 6px}
+  .aud .card p{margin:0 0 14px;color:#dbe6f4;font-size:15px;max-width:38ch}
+
+  /* why / proof */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .why .b{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .why .ic{width:46px;height:46px;border-radius:10px;background:rgba(243,146,0,.12);display:flex;align-items:center;justify-content:center;color:var(--amber);margin-bottom:14px}
+  .why h3{font-size:18px;margin:0 0 6px}
+  .why p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* reviews */
+  .reviews{background:var(--soft)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .rev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stars{color:var(--amber);font-size:16px;letter-spacing:2px;margin-bottom:10px}
+  .rev p{font-size:15px;margin:0 0 16px}
+  .rev .who{font-weight:700;font-size:14px}
+  .rev .who span{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  .rev-note{margin-top:18px;font-size:13px;color:var(--muted)}
+
+  /* CTA band */
+  .ctaband{background:var(--amber);color:#3a2400}
+  .ctaband .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:46px 24px}
+  .ctaband h2{color:#3a2400;font-size:30px;margin:0 0 6px}
+  .ctaband p{margin:0;font-weight:600;color:#5a3a00}
+
+  footer{background:var(--navy);color:#bcd0e6;font-size:14px;padding:54px 0 28px}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h4{font-family:'Archivo';color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px}
+  footer a{display:block;color:#bcd0e6;padding:4px 0}
+  footer a:hover{color:#fff}
+  footer .brand{font-family:'Archivo';font-weight:900;color:#fff;font-size:22px;margin-bottom:10px}
+  footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;color:#8aa6c4;font-size:12.5px;flex-wrap:wrap}
+
+  .mobonly{display:none}
+  @media(max-width:960px){
+    nav.primary{display:none}
+    .hero .wrap{grid-template-columns:1fr;padding:44px 24px}
+    .hero-photo{order:-1}
+    .trustbar .wrap{grid-template-columns:1fr 1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .why,.rev-grid{grid-template-columns:1fr}
+    .aud{grid-template-columns:1fr}
+    .emergency,.ctaband .wrap{grid-template-columns:1fr;text-align:left}
+    .emergency .act{justify-content:flex-start}
+    footer .cols{grid-template-columns:1fr 1fr}
+    .header-cta .phone small{display:none}
+  }
+  @media(max-width:560px){
+    .trustbar .wrap{grid-template-columns:1fr 1fr}
+    .svc-grid{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot"></span>24/7 oproepservice — vandaag nog ter plaatse in heel België</span>
+    <span>Erkend door verzekeraars · <a href="https://wa.me/32495444690">WhatsApp</a> · <a href="tel:+32495444690">0495 44 46 90</a></span>
+  </div>
+</div>
+
+<!-- header -->
+<header class="main">
+  <div class="wrap">
+    <a href="#"><img class="logo" src="https://leaderservices.be/wp-content/uploads/2024/06/leaderServices-logo_v3-1.png" alt="Leader Services"></a>
+    <nav class="primary">
+      <a href="#diensten">Diensten</a>
+      <a href="#spoed">Noodgeval</a>
+      <a href="#zakelijk">Zakelijk</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone" href="tel:+32495444690">0495 44 46 90<small>Afspraak of noodgeval</small></a>
+      <a class="btn btn-amber" href="#contact">Gratis offerte</a>
+    </div>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Verwarming · Sanitair · Elektriciteit · Beveiliging</span>
+      <h1>Een vakman aan de deur, vandaag nog.</h1>
+      <p class="lead">Lek, verstopping, panne of inbraakschade? Leader Services stuurt een erkende technicus, 24/7 en in elke provincie. Eén nummer voor alles aan je woning of gebouw.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="tel:+32495444690">Bel nu 0495 44 46 90</a>
+        <a class="btn btn-ghost" href="https://wa.me/32495444690">WhatsApp ons</a>
+      </div>
+      <div class="hero-trust">
+        <span class="t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39200" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Binnen het uur bij noodgevallen</span>
+        <span class="t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39200" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Erkende &amp; verzekerde technici</span>
+        <span class="t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39200" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Gratis offerte vooraf</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://leaderservices.be/wp-content/uploads/2023/12/plomberie.jpg" alt="Loodgieter van Leader Services aan het werk">
+      <div class="hero-badge"><b>15</b> jaar ervaring<br>aan je zijde <span style="font-weight:500;font-size:12px;color:var(--muted)">[te bevestigen]</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- trust bar -->
+<div class="trustbar">
+  <div class="wrap">
+    <div class="item">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><div class="num">24/7</div><div class="lbl">Oproepservice, ook 's nachts</div></div>
+    </div>
+    <div class="item">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div><div class="num">11</div><div class="lbl">Kantoren in heel België</div></div>
+    </div>
+    <div class="item">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+      <div><div class="num">48u</div><div class="lbl">Verzekeringsrapport</div></div>
+    </div>
+    <div class="item">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      <div><div class="num">100%</div><div class="lbl">Garantie op uitvoering</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- services -->
+<section id="diensten">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Onze diensten</span>
+      <h2>Alles voor je woning of gebouw, onder één dak</h2>
+      <p>Van een druppelende kraan tot een volledige renovatie. Kies je dienst en we sturen de juiste specialist.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ph"><img src="https://leaderservices.be/wp-content/uploads/2023/12/plomberie.jpg" alt="Loodgieterij"></div>
+        <div class="body"><h3>Loodgieterij</h3><p>Herstellingen, installaties en onderhoud door erkende loodgieters.</p><a class="more" href="#contact">Vraag offerte →</a></div>
+      </div>
+      <div class="svc">
+        <div class="ph"><img src="https://leaderservices.be/wp-content/uploads/2023/12/sanitaire.jpg" alt="Sanitair"></div>
+        <div class="body"><h3>Sanitair</h3><p>Nieuwe sanitaire installaties of herstel van je bestaande toestellen.</p><a class="more" href="#contact">Vraag offerte →</a></div>
+      </div>
+      <div class="svc">
+        <div class="ph"><img src="https://leaderservices.be/wp-content/uploads/2023/12/debouchage.jpg" alt="Ontstoppen"></div>
+        <div class="body"><h3>Ontstoppen</h3><p>Verstopte afvoer of leiding? Snel vrijgemaakt met professioneel materiaal.</p><a class="more" href="#contact">Vraag offerte →</a></div>
+      </div>
+      <div class="svc">
+        <div class="ph"><img src="https://leaderservices.be/wp-content/uploads/2023/12/fuite.jpg" alt="Lekdetectie"></div>
+        <div class="body"><h3>Lekdetectie</h3><p>Verborgen lek? We lokaliseren het precies en herstellen meteen.</p><a class="more" href="#contact">Vraag offerte →</a></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:24px;flex-wrap:wrap">
+      <a class="btn btn-navy" href="#contact">Verwarming &amp; ketel</a>
+      <a class="btn btn-navy" href="#contact">Elektriciteit &amp; domotica</a>
+      <a class="btn btn-navy" href="#contact">Beveiliging &amp; slotenmaker</a>
+    </div>
+  </div>
+</section>
+
+<!-- emergency -->
+<section id="spoed" style="padding-top:0">
+  <div class="wrap">
+    <div class="emergency">
+      <div>
+        <span class="eyebrow" style="color:#ffd591">Noodgeval?</span>
+        <h2>Water door het plafond? Wacht niet.</h2>
+        <p>Onze wachtdienst staat 24 uur per dag, 7 dagen per week klaar en is bij echte noodgevallen binnen het uur ter plaatse, in elke provincie van België.</p>
+      </div>
+      <div class="act">
+        <a class="btn btn-amber" href="tel:+32495444690">Bel de wachtdienst</a>
+        <a class="btn btn-ghost" href="https://wa.me/32495444690">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- audience split -->
+<section id="zakelijk" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Voor wie</span>
+      <h2>Particulier of professioneel, je vindt hier je ingang</h2>
+    </div>
+    <div class="aud">
+      <div class="card">
+        <img src="https://leaderservices.be/wp-content/uploads/2023/12/sanitaire.jpg" alt="Particulieren">
+        <div class="ov"></div>
+        <div class="c">
+          <h3>Particulieren</h3>
+          <p>Een comfortabele, veilige woning. Herstel, installatie en onderhoud, afgestemd op je budget.</p>
+          <a class="btn btn-amber" href="#contact">Plan een afspraak</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://leaderservices.be/wp-content/uploads/2024/04/gaz.jpg" alt="Professionals, syndici en verzekeraars">
+        <div class="ov"></div>
+        <div class="c">
+          <h3>Syndici, verzekeraars &amp; bedrijven</h3>
+          <p>Eén vaste technische partner voor meerdere panden. Snelle interventie, dossieropvolging en rapport binnen 48u.</p>
+          <a class="btn btn-amber" href="#contact">Word partner</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- why -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Waarom Leader Services</span>
+      <h2>Eén partner, geen gedoe</h2>
+    </div>
+    <div class="why">
+      <div class="b">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Snel ter plaatse</h3>
+        <p>Interventie op de dag van je oproep, bij noodgevallen binnen het uur.</p>
+      </div>
+      <div class="b">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Erkend &amp; verzekerd</h3>
+        <p>Gediplomeerde technici, erkend door de grote Belgische verzekeraars.</p>
+      </div>
+      <div class="b">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></div>
+        <h3>Eén aanspreekpunt</h3>
+        <p>Verwarming, sanitair, elektriciteit en beveiliging via één nummer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- reviews -->
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Wat klanten zeggen</span>
+      <h2>Tevreden klanten zijn ons beste visitekaartje</h2>
+      <p>Reviews verzamelen we actief na elke interventie. Hieronder voorbeeldplaatsing.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><p>"[Echte review invoegen na koppeling Google Bedrijfsprofiel.]"</p><div class="who">Klant, regio Brussel<span>Lekdetectie</span></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"[Echte review invoegen na koppeling Google Bedrijfsprofiel.]"</p><div class="who">Klant, regio Antwerpen<span>Ontstopping</span></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"[Echte review invoegen na koppeling Google Bedrijfsprofiel.]"</p><div class="who">Syndicus, regio Luik<span>Onderhoudscontract</span></div></div>
+    </div>
+    <p class="rev-note">Plaatshouders. BrightBox koppelt het Google Bedrijfsprofiel zodat hier echte sterren en reviews staan. We verzinnen geen cijfers.</p>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="ctaband" id="contact" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h2>Gratis offerte, vandaag nog antwoord</h2>
+      <p>Bel, app of mail. We plannen een afspraak op een moment dat jou past.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-navy" href="tel:+32495444690">0495 44 46 90</a>
+      <a class="btn btn-navy" href="https://wa.me/32495444690">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Leader Services</div>
+        <p style="max-width:34ch;color:#bcd0e6">Erfaren lokale experts voor verwarming, sanitair, elektriciteit en beveiliging. In heel België, 24/7.</p>
+        <a class="btn btn-amber" href="tel:+32495444690" style="margin-top:8px">Gratis offerte</a>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <a href="#">Verwarming</a><a href="#">Sanitair</a><a href="#">Elektriciteit</a><a href="#">Beveiliging</a>
+      </div>
+      <div>
+        <h4>Bedrijf</h4>
+        <a href="#">Over ons</a><a href="#">Onze kantoren</a><a href="#">Jobs</a><a href="#">Blog</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+32495444690">0495 44 46 90</a><a href="https://wa.me/32495444690">WhatsApp</a><a href="#">Gratis offerte</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Leader Services · BE 0793.320.042 [te bevestigen]</span>
+      <span>Redesign-draft door BrightBox · brightbox.be</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
